@@ -26,7 +26,7 @@ export default async function handler(req, res) {
   while (contents.length && contents[0].role !== 'user') contents.shift();
   if (!contents.length) return res.status(400).json({ error: 'No user message.' });
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   const generationConfig = { maxOutputTokens: 1024, temperature: 0.7 };
   if (model.includes('2.5-flash')) generationConfig.thinkingConfig = { thinkingBudget: 0 };
 
